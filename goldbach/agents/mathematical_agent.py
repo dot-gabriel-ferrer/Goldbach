@@ -56,7 +56,7 @@ def hardy_littlewood_estimate(n: int, twin_prime_const: float) -> float:
                 temp //= p
         if temp == 1:
             break
-    if temp > 2:  # large odd prime factor (skip p==2: formula undefined for p-2 == 0)
+    if temp > 2:  # remaining factor is a large odd prime > 10 000; apply correction
         p = temp
         correction *= (p - 1) / (p - 2)
     return base * correction
